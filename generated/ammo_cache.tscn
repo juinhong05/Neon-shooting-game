@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://generated/Facade.obj" id="Facade"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Bevel.obj" id="Bevel"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Eaves.obj" id="Eaves"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Dome.obj" id="Dome"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Helmet.obj" id="Helmet"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Visor.obj" id="Visor"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Chest.obj" id="Chest"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Guard.obj" id="Guard"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Gable.obj" id="Gable"]
+
+[ext_resource type="Texture2D" path="res://generated/metal_grain.png" id="metal_grain"]
+
+[ext_resource type="Texture2D" path="res://generated/metal_normal.png" id="metal_normal"]
+
+[ext_resource type="Texture2D" path="res://generated/stone_grain.png" id="stone_grain"]
+
+[ext_resource type="Texture2D" path="res://generated/stone_normal.png" id="stone_normal"]
+
+[ext_resource type="Texture2D" path="res://generated/timber_grain.png" id="timber_grain"]
+
+[ext_resource type="Texture2D" path="res://generated/timber_normal.png" id="timber_normal"]
+
+[sub_resource type="StandardMaterial3D" id="m_alloy"]
+albedo_color = Color(0.45098, 0.49412, 0.52941, 1)
+roughness = 0.32
+metallic = 0.63
+uv1_triplanar = true
+uv1_world_triplanar = false
+uv1_scale = Vector3(0.85,0.85,0.85)
+albedo_texture = ExtResource("metal_grain")
+normal_enabled = true
+normal_scale = 0.13
+normal_texture = ExtResource("metal_normal")
+
+[sub_resource type="StandardMaterial3D" id="m_gold"]
+albedo_color = Color(1, 0.74902, 0.40784, 1)
+roughness = 0.78
+metallic = 0
+emission_enabled = true
+emission = Color(1, 0.74902, 0.40784, 1)
+emission_energy_multiplier = 1.35
+
+[sub_resource type="StandardMaterial3D" id="m_steel"]
+albedo_color = Color(0.11373, 0.16078, 0.25882, 1)
+roughness = 0.32
+metallic = 0.63
+uv1_triplanar = true
+uv1_world_triplanar = false
+uv1_scale = Vector3(0.85,0.85,0.85)
+albedo_texture = ExtResource("metal_grain")
+normal_enabled = true
+normal_scale = 0.13
+normal_texture = ExtResource("metal_normal")
+
+[node name="ammo_cache" type="Node3D"]
+
+[node name="Case" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.24, 0)
+scale = Vector3(0.94, 0.46, 0.6)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_steel")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.48, 0)
+scale = Vector3(0.98, 0.084, 0.63)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.27, -0.3)
+scale = Vector3(0.8, 0.063, 0.04)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_gold")
+
+[node name="Round0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.18, 0.55, 0)
+scale = Vector3(0.09, 0.09, 0.28)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_gold")
+
+[node name="Round1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.55, 0)
+scale = Vector3(0.09, 0.09, 0.28)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_gold")
+
+[node name="Round2" type="MeshInstance3D" parent="."]
+position = Vector3(0.18, 0.55, 0)
+scale = Vector3(0.09, 0.09, 0.28)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_gold")

@@ -1,0 +1,7 @@
+.godot/
+__pycache__/
+.tools/
+submission/web/
+submission/qa/
+submission/media/
+submission/*.zip

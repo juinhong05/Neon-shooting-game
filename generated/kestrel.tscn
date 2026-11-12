@@ -1,0 +1,251 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://generated/Facade.obj" id="Facade"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Bevel.obj" id="Bevel"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Eaves.obj" id="Eaves"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Dome.obj" id="Dome"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Helmet.obj" id="Helmet"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Visor.obj" id="Visor"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Chest.obj" id="Chest"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Guard.obj" id="Guard"]
+
+[ext_resource type="ArrayMesh" path="res://generated/Gable.obj" id="Gable"]
+
+[ext_resource type="Texture2D" path="res://generated/metal_grain.png" id="metal_grain"]
+
+[ext_resource type="Texture2D" path="res://generated/metal_normal.png" id="metal_normal"]
+
+[ext_resource type="Texture2D" path="res://generated/stone_grain.png" id="stone_grain"]
+
+[ext_resource type="Texture2D" path="res://generated/stone_normal.png" id="stone_normal"]
+
+[ext_resource type="Texture2D" path="res://generated/timber_grain.png" id="timber_grain"]
+
+[ext_resource type="Texture2D" path="res://generated/timber_normal.png" id="timber_normal"]
+
+[sub_resource type="StandardMaterial3D" id="m_alloy"]
+albedo_color = Color(0.45098, 0.49412, 0.52941, 1)
+roughness = 0.32
+metallic = 0.63
+uv1_triplanar = true
+uv1_world_triplanar = false
+uv1_scale = Vector3(0.85,0.85,0.85)
+albedo_texture = ExtResource("metal_grain")
+normal_enabled = true
+normal_scale = 0.13
+normal_texture = ExtResource("metal_normal")
+
+[sub_resource type="StandardMaterial3D" id="m_coral"]
+albedo_color = Color(1, 0.47451, 0.37255, 1)
+roughness = 0.78
+metallic = 0
+emission_enabled = true
+emission = Color(1, 0.47451, 0.37255, 1)
+emission_energy_multiplier = 1.35
+
+[sub_resource type="StandardMaterial3D" id="m_dark"]
+albedo_color = Color(0.08235, 0.12157, 0.19216, 1)
+roughness = 0.78
+metallic = 0
+uv1_triplanar = true
+uv1_world_triplanar = false
+uv1_scale = Vector3(0.85,0.85,0.85)
+albedo_texture = ExtResource("stone_grain")
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("stone_normal")
+
+[sub_resource type="StandardMaterial3D" id="m_dim"]
+albedo_color = Color(0.28235, 0.39608, 0.47843, 1)
+roughness = 0.32
+metallic = 0.63
+uv1_triplanar = true
+uv1_world_triplanar = false
+uv1_scale = Vector3(0.85,0.85,0.85)
+albedo_texture = ExtResource("metal_grain")
+normal_enabled = true
+normal_scale = 0.13
+normal_texture = ExtResource("metal_normal")
+
+[sub_resource type="StandardMaterial3D" id="m_fabric"]
+albedo_color = Color(0.18824, 0.21961, 0.23922, 1)
+roughness = 0.78
+metallic = 0
+uv1_triplanar = true
+uv1_world_triplanar = false
+uv1_scale = Vector3(0.85,0.85,0.85)
+albedo_texture = ExtResource("stone_grain")
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("stone_normal")
+
+[sub_resource type="StandardMaterial3D" id="m_roof"]
+albedo_color = Color(0.31765, 0.38431, 0.48235, 1)
+roughness = 0.32
+metallic = 0.63
+uv1_triplanar = true
+uv1_world_triplanar = false
+uv1_scale = Vector3(0.85,0.85,0.85)
+albedo_texture = ExtResource("metal_grain")
+normal_enabled = true
+normal_scale = 0.13
+normal_texture = ExtResource("metal_normal")
+
+[sub_resource type="StandardMaterial3D" id="m_steel"]
+albedo_color = Color(0.11373, 0.16078, 0.25882, 1)
+roughness = 0.32
+metallic = 0.63
+uv1_triplanar = true
+uv1_world_triplanar = false
+uv1_scale = Vector3(0.85,0.85,0.85)
+albedo_texture = ExtResource("metal_grain")
+normal_enabled = true
+normal_scale = 0.13
+normal_texture = ExtResource("metal_normal")
+
+[node name="kestrel" type="Node3D"]
+
+[node name="Slide" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.045, -0.05)
+scale = Vector3(0.118, 0.113, 0.35)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="Rear" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.12, 0.065)
+scale = Vector3(0.092, 0.045, 0.06)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_dark")
+
+[node name="Sight" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.113, -0.192)
+scale = Vector3(0.027, 0.032, 0.042)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_coral")
+
+[node name="Emitter" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.056, -0.236)
+scale = Vector3(0.06, 0.052, 0.024)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_coral")
+
+[node name="Magazine" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.13, -0.075)
+scale = Vector3(0.123, 0.215, 0.13)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_dim")
+
+[node name="SupportHand" type="MeshInstance3D" parent="."]
+position = Vector3(-0.078, -0.153, -0.074)
+scale = Vector3(0.114, 0.12, 0.153)
+mesh = ExtResource("Guard")
+material_override = SubResource("m_dark")
+
+[node name="Bolt" type="MeshInstance3D" parent="."]
+position = Vector3(-0.076, 0.092, -0.045)
+scale = Vector3(0.105, 0.041, 0.13)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_roof")
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.145, 0.1)
+scale = Vector3(0.12, 0.2, 0.14)
+mesh = ExtResource("Guard")
+material_override = SubResource("m_steel")
+
+[node name="Glove" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.14, 0.16)
+scale = Vector3(0.18, 0.15, 0.21)
+mesh = ExtResource("Guard")
+material_override = SubResource("m_dark")
+
+[node name="Cuff" type="MeshInstance3D" parent="."]
+position = Vector3(0.016, -0.16, 0.31)
+scale = Vector3(0.2, 0.16, 0.11)
+mesh = ExtResource("Guard")
+material_override = SubResource("m_coral")
+
+[node name="Finger0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.067, -0.127, 0.1)
+scale = Vector3(0.083, 0.072, 0.036)
+mesh = ExtResource("Guard")
+material_override = SubResource("m_fabric")
+
+[node name="Finger1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.067, -0.127, 0.131)
+scale = Vector3(0.083, 0.072, 0.036)
+mesh = ExtResource("Guard")
+material_override = SubResource("m_fabric")
+
+[node name="Finger2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.067, -0.127, 0.162)
+scale = Vector3(0.083, 0.072, 0.036)
+mesh = ExtResource("Guard")
+material_override = SubResource("m_fabric")
+
+[node name="Finger3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.067, -0.127, 0.193)
+scale = Vector3(0.083, 0.072, 0.036)
+mesh = ExtResource("Guard")
+material_override = SubResource("m_fabric")
+
+[node name="Vent0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.104, 0.066, -0.26)
+scale = Vector3(0.029, 0.051, 0.017)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_steel")
+
+[node name="Vent1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.104, 0.066, -0.224)
+scale = Vector3(0.029, 0.051, 0.017)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_steel")
+
+[node name="Vent2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.104, 0.066, -0.188)
+scale = Vector3(0.029, 0.051, 0.017)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_steel")
+
+[node name="Vent3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.104, 0.066, -0.152)
+scale = Vector3(0.029, 0.051, 0.017)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_steel")
+
+[node name="Vent4" type="MeshInstance3D" parent="."]
+position = Vector3(-0.104, 0.066, -0.116)
+scale = Vector3(0.029, 0.051, 0.017)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_steel")
+
+[node name="EjectionPort" type="MeshInstance3D" parent="."]
+position = Vector3(-0.102, 0.058, -0.002)
+scale = Vector3(0.019, 0.049, 0.091)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_dark")
+
+[node name="Release" type="MeshInstance3D" parent="."]
+position = Vector3(-0.114, 0.015, 0.03)
+scale = Vector3(0.02, 0.025, 0.042)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="Palm" type="MeshInstance3D" parent="."]
+position = Vector3(0.049, -0.123, 0.15)
+scale = Vector3(0.151, 0.126, 0.185)
+mesh = ExtResource("Guard")
+material_override = SubResource("m_fabric")
+
+[node name="ForearmSleeve" type="MeshInstance3D" parent="."]
+position = Vector3(0.037, -0.17, 0.294)
+scale = Vector3(0.195, 0.173, 0.248)
+mesh = ExtResource("Guard")
+material_override = SubResource("m_fabric")
