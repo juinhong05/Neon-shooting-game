@@ -224,6 +224,102 @@ func check_weapon_cycle() -> void:
 	wheel(MOUSE_BUTTON_WHEEL_UP)
 	check(arena.gun.visible and arena.weapon==3 and arena.credits==0,"Reverse cycling wraps to the last purchased gun")
 
+func check_combat_polish(images: PackedStringArray) -> void:
+	arena.start_round()
+	var target=arena.enemies[0]
+	target.feet=arena.feet-arena.orientation.z*4
+	target.hp=12
+	target.aim_time=.4
+	var chest: Vector3=target.feet+arena.orientation.y*1.18
+	var head: Vector3=target.feet+arena.orientation.y*1.73
+	arena.fire_ray(arena.WEAPONS[0],(chest-arena.camera.position).normalized())
+	check(target.hp==11 and target.aim_time==0 and target.stagger>0,"A body hit deals normal damage and interrupts the enemy charge")
+	arena.fire_ray(arena.WEAPONS[0],(head-arena.camera.position).normalized())
+	check(target.hp==9 and arena.critical_hit,"A precise head hit deals double damage")
+	var aim := InputEventMouseButton.new()
+	aim.button_index=MOUSE_BUTTON_RIGHT
+	aim.pressed=true
+	arena._input(aim)
+	arena._physics_process(.2)
+	check(arena.aim_blend==1 and is_equal_approx(arena.camera.fov,56),"Right mouse smoothly enters aimed view")
+	if images.size()>0: await photo(images[0]+"/aim.png")
+	aim.pressed=false
+	arena._input(aim)
+	arena._physics_process(.2)
+	check(arena.aim_blend==0 and is_equal_approx(arena.camera.fov,80),"Releasing aim restores the normal field of view")
+	arena.damage_enemy(target,100)
+	check(arena.effects.fallen.size()==1 and arena.kill_confirm>0,"Defeat starts a visible collapse and kill confirmation")
+	arena.pause_game()
+	arena._physics_process(2)
+	check(arena.effects.fallen.size()==1,"Defeat effects freeze with combat")
+	arena.resume_game()
+	arena.effects.tick(1.3)
+	check(arena.effects.fallen.is_empty() and arena.effects.sparks.is_empty(),"Combat effects expire within their budget")
+	var flanker=arena.enemies[1]
+	flanker.role=1
+	flanker.feet=arena.feet-arena.orientation.z*7
+	flanker.aim_time=0
+	flanker.stagger=0
+	flanker.cooldown=2
+	var start: Vector3=flanker.feet
+	arena.tick_enemy(flanker,.1)
+	check(absf((flanker.feet-start).dot(arena.orientation.x))>.05,"Flankers circle across the player's aim")
+	arena.start_round()
+	check(arena.enemies[2].hp>arena.enemies[0].hp,"Heavy armor absorbs more damage")
+	target=arena.enemies[0]
+	target.feet=Surface.point(0,0,-20)
+	arena.pose(target)
+	check(target.body.get_node("Distant").visible and not target.body.get_node("Spine").visible,"Distant suits use the cheaper silhouette")
+	target.feet=arena.feet-arena.orientation.z*4
+	arena.pose(target)
+	check(not target.body.get_node("Distant").visible and target.body.get_node("Spine").visible,"Detailed armor returns inside combat range")
+	if images.size()>0:
+		for face in range(6):
+			arena.current_face=face
+			arena.feet=Surface.point(face,0,23)
+			arena.orientation=Surface.frame(Surface.UP[face],-Surface.BACK[face])
+			arena.pitch=.10
+			arena.update_camera()
+			await photo(images[0]+"/district%d.png" % face)
+		arena.pause_game()
+		arena.ui.options.popup_centered()
+		await photo(images[0]+"/settings.png")
+		arena.ui.options.hide()
+		arena.ui.credits_dialog.popup_centered()
+		await photo(images[0]+"/credits.png")
+		arena.ui.credits_dialog.hide()
+
+func check_enemy_weapon_progression() -> void:
+	arena.start_round()
+	var heavy=arena.enemies[2]
+	var hunter=arena.enemies[0]
+	var flanker=arena.enemies[1]
+	check(heavy.weapon_tier==0 and arena.enemy_damage(heavy)==7 and arena.enemy_damage(hunter)==6,"Wave one starts with low-damage compact weapons")
+	var forward: Vector3=-arena.orientation.z
+	heavy.feet=arena.feet+forward*12
+	heavy.cooldown=0
+	arena.tick_enemy(heavy,.1)
+	check(heavy.aim_time==0 and heavy.moving,"Compact enemies advance when a clear target is out of range")
+	arena.start_wave(3)
+	heavy.cooldown=0
+	arena.tick_enemy(heavy,.1)
+	check(heavy.weapon_tier==1 and hunter.weapon_tier==1 and flanker.weapon_tier==0 and heavy.aim_time>0,"Wave three carbines can lock targets beyond compact range")
+	arena.start_wave(6)
+	heavy.feet=arena.feet+forward*21
+	heavy.cooldown=0
+	heavy.aim_time=0
+	arena.protection=0
+	arena.tick_enemy(heavy,.1)
+	check(heavy.weapon_tier==2 and heavy.aim_time>.9,"Wave six heavies can charge a shot from long range")
+	arena.tick_enemy(heavy,1.2)
+	check(arena.health==87,"A wave six heavy deals 13 damage after its charge")
+	heavy.aim_time=.01
+	heavy.feet=arena.feet+forward*30
+	arena.tick_enemy(heavy,.02)
+	check(arena.health==87,"A charged attack cannot hit outside weapon range")
+	arena.start_wave(101)
+	check(arena.enemy_damage(heavy)==27,"Enemy weapon damage stays below one-shot levels in late waves")
+
 func run() -> void:
 	arena=load("res://generated/arena.tscn").instantiate()
 	root.add_child(arena)
@@ -322,7 +418,7 @@ func run() -> void:
 		arena.orientation=Surface.frame(Surface.up_at(arena.feet),bot.feet-arena.feet)
 		arena.update_camera()
 		arena.ammo=18
-		for shot in range(2):
+		for shot in range(bot.hp):
 			arena.cooldown=0
 			arena.fire()
 		if arena.enemies.has(bot):
@@ -341,7 +437,7 @@ func run() -> void:
 	arena.close_shop()
 	for stage in range(2,7):
 		check(arena.mode=="play" and arena.wave==stage and arena.total==6*(stage+1) and arena.enemies.size()==arena.active_target and arena.enemy_budget>arena.total,"Unlimited wave progression, extra hostiles and active cap")
-		check(arena.enemies[0].hp==stage+1,"Enemy scaling")
+		check(arena.enemies[0].hp>=stage+1,"Enemy health scales with the wave and role")
 		if images.size()>0:
 			await photo(images[0]+"/level%d.png" % stage)
 		while arena.wave==stage and not arena.enemies.is_empty():
@@ -386,14 +482,20 @@ func run() -> void:
 	for remaining in [2,1,0]:
 		arena.protection=0
 		attacker.feet=arena.feet-arena.orientation.z*4.0
-		arena.health=10
+		arena.health=arena.enemy_damage(attacker)
 		attacker.aim_time=.01
 		attacker.aim_point=arena.camera.position
 		arena.tick_enemy(attacker,.02)
 		check(arena.lives==remaining,"One life per defeat")
 		if remaining:
-			check(arena.mode=="respawn","Respawn countdown")
-			arena._physics_process(2.05)
+			check(arena.mode=="respawn" and Input.mouse_mode==Input.MOUSE_MODE_VISIBLE,"Death screen waits with the pointer available")
+			var death_position: Vector3=arena.feet
+			var death_elapsed: float=arena.elapsed
+			var attacker_position: Vector3=attacker.feet
+			arena._physics_process(60.0)
+			check(arena.mode=="respawn" and arena.health==0 and arena.lives==remaining and arena.feet==death_position and arena.elapsed==death_elapsed and attacker.feet==attacker_position,"Waiting after death preserves the paused run without respawning")
+			physical(KEY_ENTER,true)
+			physical(KEY_ENTER,false)
 			check(arena.mode=="play" and arena.health==100 and arena.protection>0 and arena.wave==1,"Return safely to current wave")
 	check(arena.mode=="lost","Only the last life ends a run")
 	arena.primary_action()
@@ -403,6 +505,8 @@ func run() -> void:
 	await check_stock_and_supplies(images)
 	await check_sword(images)
 	check_weapon_cycle()
+	await check_combat_polish(images)
+	check_enemy_weapon_progression()
 	arena.atmosphere.stop()
 	await create_timer(.85).timeout
 	arena.queue_free()

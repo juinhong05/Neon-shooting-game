@@ -1,9 +1,43 @@
 """Assemble an articulated patrol suit from anatomical lofts and joint shells."""
+import math
+
+def proxy(out):
+    """One low-detail mesh for a suit beyond combat range."""
+    vertices, normals, faces = [], [], []
+    forms = [
+        ((0,1.26,0),(.29,.36,.18)), ((0,1.74,0),(.19,.22,.18)),
+        ((0,.92,0),(.22,.15,.16)),
+        ((-.15,.47,0),(.11,.46,.13)), ((.15,.47,0),(.11,.46,.13)),
+        ((-.32,1.16,-.07),(.11,.27,.12)), ((.32,1.16,-.07),(.11,.27,.12)),
+    ]
+    for center,scale in forms:
+        start=len(vertices)
+        for row in range(9):
+            latitude=-math.pi/2+.015+row*(math.pi-.03)/8
+            for col in range(12):
+                angle=col*math.tau/12
+                v=(math.cos(latitude)*math.cos(angle),math.sin(latitude),math.cos(latitude)*math.sin(angle))
+                vertices.append(tuple(center[i]+v[i]*scale[i] for i in range(3)))
+                n=tuple(v[i]/scale[i] for i in range(3))
+                magnitude=math.sqrt(sum(value*value for value in n))
+                normals.append(tuple(value/magnitude for value in n))
+        for row in range(8):
+            for col in range(12):
+                a=start+row*12+col+1
+                b=start+row*12+(col+1)%12+1
+                faces.append((a,a+12,b+12,b))
+    lines=["v "+" ".join(f"{v:.6f}" for v in p) for p in vertices]
+    lines+=["vn "+" ".join(f"{v:.6f}" for v in n) for n in normals]
+    lines+=["f "+" ".join(f"{i}//{i}" for i in face) for face in faces]
+    (out/"sentinel_distant.obj").write_text("\n".join(lines)+"\n")
+
 def make(material, headers, fmt):
     colors=["alloy","ceramic","fabric","steel","visor","red","coral","gold","roof"]
-    lines=["[gd_scene format=3]",*headers]+[material(c,moving=True) for c in colors]
+    lines=["[gd_scene format=3]",*headers,
+           '[ext_resource type="ArrayMesh" path="res://generated/sentinel_distant.obj" id="distant"]']+[material(c,moving=True) for c in colors]
     lines+=['[sub_resource type="SphereMesh" id="joint"]\nradial_segments = 24\nrings = 12',
             '[node name="Sentinel" type="Node3D"]']
+    lines.append('[node name="Distant" type="MeshInstance3D" parent="."]\nvisible = false\nmesh = ExtResource("distant")\nmaterial_override = SubResource("m_roof")')
     def pivot(name,parent,pos):
         lines.append(f'[node name="{name}" type="Node3D" parent="{parent}"]\nposition = Vector3({fmt(pos)})')
     def part(name,parent,shape,color,pos,scale):
@@ -27,6 +61,12 @@ def make(material, headers, fmt):
     for i in range(3):
         part("Abdominal%d"%i,"Spine","Guard","alloy",(0,.10+i*.065,-.095),(.37+i*.025,.082,.195))
     part("Powerpack","Spine","Bevel","steel",(0,.35,.18),(.43,.44,.21))
+    for side,sign in [("L",-1),("R",1)]:
+        part(side+"Harness","Spine","Bevel","fabric",(sign*.22,.36,-.19),(.044,.37,.043))
+        part(side+"Latch","Spine","Bevel","alloy",(sign*.22,.32,-.217),(.067,.064,.022))
+        for height in [.33,.50]:
+            part(side+"Fastener"+str(height),"Spine","joint","alloy",(sign*.18,height,-.229),(.024,.024,.014))
+        part(side+"PackRail","Spine","Bevel","alloy",(sign*.175,.36,.30),(.038,.40,.029))
     part("Helmet","Spine","Helmet","roof",(0,.82,-.008),(.37,.42,.36))
     part("Faceplate","Spine","Visor","visor",(0,.825,-.064),(.365,.211,.310))
     part("Optics","Spine","Visor","red",(0,.835,-.105),(.315,.033,.238))
@@ -55,6 +95,11 @@ def make(material, headers, fmt):
         part("Glove",elbow,"Guard","fabric",(0,-.28,-.012),(.131,.14,.14))
         part(side+"Temple","Spine","joint","alloy",(sign*.165,.804,0),(.083,.142,.155))
         part("ShoulderRim",arm,"Visor","roof",(sign*.015,-.061,0),(.245,.045,.272))
+        for i in range(3):
+            part("ArmorSeam"+str(i),arm,"Bevel","roof",(sign*.096,-.025+i*.025,-.025),(.015,.012,.16))
+        part("WristSeal",elbow,"Visor","roof",(0,-.221,0),(.17,.036,.175))
+        for i in range(4):
+            part("Knuckle"+str(i),elbow,"Bevel","alloy",((i-1.5)*.028,-.28,-.081),(.021,.045,.019))
     lines.append('[node name="Rifle" type="Node3D" parent="Spine"]\nposition = Vector3(0.105,0.255,-0.392)\nrotation = Vector3(0.06,0.55,-0.04)')
     part("Receiver","Spine/Rifle","Bevel","alloy",(0,0,-.035),(.115,.138,.35))
     part("Buttstock","Spine/Rifle","Guard","fabric",(0,.017,.194),(.103,.132,.24))

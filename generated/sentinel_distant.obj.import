@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cfa48njh2gh2w"
+path="res://.godot/imported/sentinel_distant.obj-a188057ab403a10f870aec32736cc700.mesh"
+
+[deps]
+
+files=["res://.godot/imported/sentinel_distant.obj-a188057ab403a10f870aec32736cc700.mesh"]
+
+source_file="res://generated/sentinel_distant.obj"
+dest_files=["res://.godot/imported/sentinel_distant.obj-a188057ab403a10f870aec32736cc700.mesh", "res://.godot/imported/sentinel_distant.obj-a188057ab403a10f870aec32736cc700.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

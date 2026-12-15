@@ -62,6 +62,7 @@ def building(f, x, z, w, d, h, accent):
     if f!=0:
         height=districts.themed_building(box,f,x,z,w,d,h)
         lots.append([f,x,z,w,d,height])
+        districts.facade_details(box,f,x,z,w,d,height)
         return
     lots.append([f,x,z,w,d,h])
     floors=max(2,round(h/1.72))
@@ -101,6 +102,7 @@ def building(f, x, z, w, d, h, accent):
         box(f,"glass",(x+side*w*.13,1.23,front-.16),(w*.24,2.17,.05))
         box(f,"warm",(x+side*w*.29,1.30,front-.17),(.05,1.94,.05))
     box(f,"roof",(x,2.54,front-.48),(w*.78,.18,1.08),"Bevel")
+    districts.facade_details(box,f,x,z,w,d,h)
 
 def city(f):
     accent = ACCENTS[f]
@@ -119,6 +121,12 @@ def city(f):
         for z in [-24,-8,8,24]:
             box(f,"curb",(x,.07,z),(10.9,.14,10.9))
             box(f,"snow" if f==2 else "walk",(x,.147,z),(10.65,.021,10.65))
+            # Paving joints and tactile edges are geometry made by the generator.
+            for offset in [-4,-2,0,2,4]:
+                box(f,"curb",(x+offset,.160,z),(.025,.008,10.5))
+                box(f,"curb",(x,.160,z+offset),(10.5,.008,.025))
+            for offset in range(9):
+                box(f,"stripe",(x-1.2+offset*.30,.166,z+5.05),(.14,.015,.39))
             # Vary tower footprints and leave generous pedestrian passages.
             if RANDOM.random()<.45:
                 building(f,x-.2,z,6.2,7.1,RANDOM.uniform(4.8,15.5),accent)
@@ -140,6 +148,14 @@ def city(f):
                 box(f,accent,(sx,h+2.22,sz),(6.45,.12,.36))
                 billboards.append((f,sx,h+1.03,sz+side*.19,side))
             districts.street_details(box,f,x,z,lots)
+            # Street seating sits inside the sidewalk and participates in collision.
+            bench_x,bench_z=x-4.45,z+3.4
+            for offset in [-.22,0,.22]:
+                box(f,"wood",(bench_x,.58,bench_z+offset),(1.45,.09,.17),"Bevel")
+            for offset in [-.54,.54]:
+                box(f,"steel",(bench_x+offset,.35,bench_z),(.095,.48,.60),"Bevel")
+            box(f,"wood",(bench_x,.96,bench_z+.29),(1.45,.60,.09),"Bevel")
+            lots.append([f,bench_x,bench_z,1.45,.70,1.27])
     for k in [-30,-16,0,16,30]:
         for s in [-1,1]:
             box(f,accent,(k,.035,s*31.55),(2.5,.04,.13))
@@ -277,6 +293,7 @@ def district_lights(f,frame):
 def bake():
     sword_model()
     sculpt.bake(OUT)
+    sentinel.proxy(OUT)
     for f in range(6):
         city(f)
     shell()
@@ -292,7 +309,7 @@ def bake():
         '[sub_resource type="Environment" id="night"]\nbackground_mode = 2\nsky = SubResource("sky")\nambient_light_source = 2\nambient_light_color = Color(0.40,0.51,0.66,1)\nambient_light_sky_contribution = 0.0\nambient_light_energy = 0.19\nreflected_light_source = 2\ntonemap_mode = 2\nssao_enabled = true\nssao_radius = 1.2\nssao_intensity = 1.35\nssr_enabled = true\nssr_max_steps = 32\nglow_enabled = true\nglow_intensity = 0.45\nglow_strength = 0.65\nfog_enabled = true\nfog_sky_affect = 0.0\nfog_light_color = Color(0.08,0.14,0.20,1)\nfog_density = 0.010']
     for c in sorted({color for color,shape in boxes}):
         if c=="wet":
-            lines.append('[sub_resource type="ShaderMaterial" id="m_wet"]\nshader = ExtResource("rain_shader")')
+            lines.append('[sub_resource type="ShaderMaterial" id="m_wet"]\nshader = ExtResource("rain_shader")\nshader_parameter/pavement_grain = ExtResource("stone_grain")')
         elif c in ["office","amberglass"]:
             tint="0.83,0.91,0.98" if c=="office" else "1.0,0.78,0.52"
             lines.append(f'[sub_resource type="ShaderMaterial" id="m_{c}"]\nshader = ExtResource("window_shader")\nshader_parameter/room_tint = Color({tint},1)')
@@ -425,9 +442,7 @@ def movement_audio():
         write("air_"+str(face),samples)
 
 def audio():
-    with wave.open(str(OUT.parent/"audio"/"balloon.wav"),"rb") as foley:
-        impulse=array.array("h",foley.readframes(foley.getnframes()))
-    for name,length,start,end,noise in [("shot",.32,175,45,.18),("hit",.12,950,580,.11),("down",.38,430,55,.28),("hurt",.25,110,63,.23),("clear",.65,420,940,.04),("jump",.22,130,340,.37),("land",.23,96,38,.84),("latch",.09,380,87,.9),("rack",.13,195,480,.7)]:
+    for name,length,start,end,noise in [("shot",.32,175,45,.18),("charge",.30,360,1050,.05),("hit",.12,950,580,.11),("down",.38,430,55,.28),("hurt",.25,110,63,.23),("clear",.65,420,940,.04),("jump",.22,130,340,.37),("land",.23,96,38,.84),("latch",.09,380,87,.9),("rack",.13,195,480,.7)]:
         rng=random.Random(44)
         data=array.array("h")
         phase=0.
@@ -437,7 +452,11 @@ def audio():
             signal=math.sin(phase)+noise*(rng.random()*2-1)
             sample=15500*signal*min(t*100,1)*(1-t)**3
             if name=="shot":
-                sample=.4*sample+.85*impulse[i]
+                seconds=i/22050
+                crack=rng.uniform(-1,1)*math.exp(-seconds*110)
+                body=math.sin(math.tau*74*seconds)*math.exp(-seconds*18)
+                tail=rng.uniform(-1,1)*math.exp(-seconds*24)
+                sample=21000*(.64*crack+.48*body+.24*tail)*min(1,seconds/.001)
             data.append(int(max(-32767,min(32767,sample))))
         with wave.open(str(OUT/(name+".wav")),"wb") as out:
             out.setparams((1,2,22050,0,"NONE","not compressed"))

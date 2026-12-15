@@ -29,7 +29,11 @@ void fragment() {
 		float monitor = step(0.37,wall.x) * step(wall.x,0.65) * step(0.22,wall.y) * step(wall.y,0.42);
 		light *= 1.0 - 0.76 * max(desk, monitor);
 	}
-	float blind = step(0.80, fract(pane.y * 14.0)) * step(0.76 - 0.23 * room_seed, pane.y);
+	float slat_position = pane.y * 14.0;
+	float slat_pixel = fwidth(slat_position);
+	float slat = smoothstep(.06 - slat_pixel, .06 + slat_pixel, abs(fract(slat_position) - .5));
+	slat = mix(1.0 - slat, .12, smoothstep(.1, .65, slat_pixel));
+	float blind = slat * smoothstep(0.75 - 0.23 * room_seed, 0.79 - 0.23 * room_seed, pane.y);
 	light *= 1.0 - 0.54 * blind;
 	float frame = smoothstep(0.0, 0.045, min(min(pane.x, 1.0-pane.x), min(pane.y,1.0-pane.y)));
 	ALBEDO = vec3(0.05, 0.084, 0.095);

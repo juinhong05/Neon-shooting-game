@@ -108,3 +108,23 @@ def bake(out):
         loft(out,name,power,rings)
     gable(out)
     surfaces(out)
+    splash(out)
+
+def splash(out):
+    """Antialiased cube emblem for the loading screen, drawn from line segments."""
+    size=512
+    points=[(256,135),(361,195),(361,317),(256,378),(151,317),(151,195)]
+    segments=list(zip(points,points[1:]+points[:1]))
+    segments += [((256,256),points[i]) for i in [1,3,5]]
+    pixels=bytearray()
+    for y in range(size):
+        for x in range(size):
+            distance=1000
+            for a,b in segments:
+                dx,dy=b[0]-a[0],b[1]-a[1]
+                t=max(0,min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)))
+                distance=min(distance,math.hypot(x-a[0]-t*dx,y-a[1]-t*dy))
+            glow=math.exp(-distance/8)*.14
+            strength=max(glow,min(1,max(0,3-distance)))
+            pixels.extend(round(base+(color-base)*strength) for base,color in zip((14,24,34),(112,248,213)))
+    png(out/"splash.png",size,pixels)

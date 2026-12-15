@@ -1,6 +1,7 @@
 .godot/
 __pycache__/
 .tools/
+builds/
 submission/web/
 submission/qa/
 submission/media/

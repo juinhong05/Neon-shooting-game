@@ -1,0 +1,51 @@
+{
+  "game_uncompressed_bytes": 41445557,
+  "game_file_count": 7,
+  "files": [
+    {
+      "path": "sixfold-web.zip",
+      "bytes": 11094037,
+      "sha256": "dd760a76d33b6bb399bff524639b79dba01f67288642e376f5be5664d98832b8"
+    },
+    {
+      "path": "media/sixfold-landscape-1920x1080.jpg",
+      "bytes": 216138,
+      "sha256": "2f7f0955e4691d6c9aa62edfa7097c57f938da4e20baac7aaaf07eb5b2c1affc"
+    },
+    {
+      "path": "media/sixfold-portrait-800x1200.jpg",
+      "bytes": 160333,
+      "sha256": "40a8b7a1a072a7c5686e11ccb4029dcf9e1d8898413d3a03c1acab0bf18b55cb"
+    },
+    {
+      "path": "media/sixfold-square-800x800.jpg",
+      "bytes": 127606,
+      "sha256": "97ce7d323523b0a2b4268e984dfb25c23dd7cb7939dca855a19de950db57060b"
+    },
+    {
+      "path": "media/sixfold-preview-landscape.mp4",
+      "bytes": 20127926,
+      "sha256": "b8dc19bc0e2e238395d9f590aae527c943b7ef65f1741ddd2d7fccbfe3cf214d"
+    },
+    {
+      "path": "media/sixfold-preview-portrait.mp4",
+      "bytes": 16556058,
+      "sha256": "754d894880e91b53604c1df31b0b1ba545773c885cbcf2b7845d8e2bd42f35a6"
+    },
+    {
+      "path": "listing.md",
+      "bytes": 2804,
+      "sha256": "edc9482669f517eb4e8fb152ada013f5e23718653b4d2a5f5a51ac18d5d8761d"
+    },
+    {
+      "path": "validation.md",
+      "bytes": 3846,
+      "sha256": "56004b714eef151f879773256676d34b07c2e8b72616c53c30d8be69e49c5a40"
+    },
+    {
+      "path": "artwork-prompts.md",
+      "bytes": 2480,
+      "sha256": "aae78b4d9e29d20b83e14f7f76b2b4097c7c5e3865bfd87d7a8719d9f7087cfc"
+    }
+  ]
+}

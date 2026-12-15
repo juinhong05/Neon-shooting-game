@@ -30,6 +30,8 @@
 
 [ext_resource type="Texture2D" path="res://generated/timber_normal.png" id="timber_normal"]
 
+[ext_resource type="ArrayMesh" path="res://generated/sentinel_distant.obj" id="distant"]
+
 [sub_resource type="StandardMaterial3D" id="m_alloy"]
 albedo_color = Color(0.45098, 0.49412, 0.52941, 1)
 roughness = 0.32
@@ -124,6 +126,11 @@ radial_segments = 24
 rings = 12
 
 [node name="Sentinel" type="Node3D"]
+
+[node name="Distant" type="MeshInstance3D" parent="."]
+visible = false
+mesh = ExtResource("distant")
+material_override = SubResource("m_roof")
 
 [node name="Spine" type="Node3D" parent="."]
 position = Vector3(0, 0.91, 0)
@@ -272,6 +279,66 @@ scale = Vector3(0.43, 0.44, 0.21)
 mesh = ExtResource("Bevel")
 material_override = SubResource("m_steel")
 
+[node name="LHarness" type="MeshInstance3D" parent="Spine"]
+position = Vector3(-0.22, 0.36, -0.19)
+scale = Vector3(0.044, 0.37, 0.043)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_fabric")
+
+[node name="LLatch" type="MeshInstance3D" parent="Spine"]
+position = Vector3(-0.22, 0.32, -0.217)
+scale = Vector3(0.067, 0.064, 0.022)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="LFastener0.33" type="MeshInstance3D" parent="Spine"]
+position = Vector3(-0.18, 0.33, -0.229)
+scale = Vector3(0.024, 0.024, 0.014)
+mesh = SubResource("joint")
+material_override = SubResource("m_alloy")
+
+[node name="LFastener0.5" type="MeshInstance3D" parent="Spine"]
+position = Vector3(-0.18, 0.5, -0.229)
+scale = Vector3(0.024, 0.024, 0.014)
+mesh = SubResource("joint")
+material_override = SubResource("m_alloy")
+
+[node name="LPackRail" type="MeshInstance3D" parent="Spine"]
+position = Vector3(-0.175, 0.36, 0.3)
+scale = Vector3(0.038, 0.4, 0.029)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="RHarness" type="MeshInstance3D" parent="Spine"]
+position = Vector3(0.22, 0.36, -0.19)
+scale = Vector3(0.044, 0.37, 0.043)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_fabric")
+
+[node name="RLatch" type="MeshInstance3D" parent="Spine"]
+position = Vector3(0.22, 0.32, -0.217)
+scale = Vector3(0.067, 0.064, 0.022)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="RFastener0.33" type="MeshInstance3D" parent="Spine"]
+position = Vector3(0.18, 0.33, -0.229)
+scale = Vector3(0.024, 0.024, 0.014)
+mesh = SubResource("joint")
+material_override = SubResource("m_alloy")
+
+[node name="RFastener0.5" type="MeshInstance3D" parent="Spine"]
+position = Vector3(0.18, 0.5, -0.229)
+scale = Vector3(0.024, 0.024, 0.014)
+mesh = SubResource("joint")
+material_override = SubResource("m_alloy")
+
+[node name="RPackRail" type="MeshInstance3D" parent="Spine"]
+position = Vector3(0.175, 0.36, 0.3)
+scale = Vector3(0.038, 0.4, 0.029)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
 [node name="Helmet" type="MeshInstance3D" parent="Spine"]
 position = Vector3(0, 0.82, -0.008)
 scale = Vector3(0.37, 0.42, 0.36)
@@ -410,6 +477,54 @@ scale = Vector3(0.245, 0.045, 0.272)
 mesh = ExtResource("Visor")
 material_override = SubResource("m_roof")
 
+[node name="ArmorSeam0" type="MeshInstance3D" parent="Spine/LeftArm"]
+position = Vector3(-0.096, -0.025, -0.025)
+scale = Vector3(0.015, 0.012, 0.16)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_roof")
+
+[node name="ArmorSeam1" type="MeshInstance3D" parent="Spine/LeftArm"]
+position = Vector3(-0.096, 0, -0.025)
+scale = Vector3(0.015, 0.012, 0.16)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_roof")
+
+[node name="ArmorSeam2" type="MeshInstance3D" parent="Spine/LeftArm"]
+position = Vector3(-0.096, 0.025, -0.025)
+scale = Vector3(0.015, 0.012, 0.16)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_roof")
+
+[node name="WristSeal" type="MeshInstance3D" parent="Spine/LeftArm/Elbow"]
+position = Vector3(0, -0.221, 0)
+scale = Vector3(0.17, 0.036, 0.175)
+mesh = ExtResource("Visor")
+material_override = SubResource("m_roof")
+
+[node name="Knuckle0" type="MeshInstance3D" parent="Spine/LeftArm/Elbow"]
+position = Vector3(-0.042, -0.28, -0.081)
+scale = Vector3(0.021, 0.045, 0.019)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="Knuckle1" type="MeshInstance3D" parent="Spine/LeftArm/Elbow"]
+position = Vector3(-0.014, -0.28, -0.081)
+scale = Vector3(0.021, 0.045, 0.019)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="Knuckle2" type="MeshInstance3D" parent="Spine/LeftArm/Elbow"]
+position = Vector3(0.014, -0.28, -0.081)
+scale = Vector3(0.021, 0.045, 0.019)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="Knuckle3" type="MeshInstance3D" parent="Spine/LeftArm/Elbow"]
+position = Vector3(0.042, -0.28, -0.081)
+scale = Vector3(0.021, 0.045, 0.019)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
 [node name="RightHip" type="Node3D" parent="."]
 position = Vector3(0.152, 0.94, 0)
 
@@ -499,6 +614,54 @@ position = Vector3(0.015, -0.061, 0)
 scale = Vector3(0.245, 0.045, 0.272)
 mesh = ExtResource("Visor")
 material_override = SubResource("m_roof")
+
+[node name="ArmorSeam0" type="MeshInstance3D" parent="Spine/RightArm"]
+position = Vector3(0.096, -0.025, -0.025)
+scale = Vector3(0.015, 0.012, 0.16)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_roof")
+
+[node name="ArmorSeam1" type="MeshInstance3D" parent="Spine/RightArm"]
+position = Vector3(0.096, 0, -0.025)
+scale = Vector3(0.015, 0.012, 0.16)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_roof")
+
+[node name="ArmorSeam2" type="MeshInstance3D" parent="Spine/RightArm"]
+position = Vector3(0.096, 0.025, -0.025)
+scale = Vector3(0.015, 0.012, 0.16)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_roof")
+
+[node name="WristSeal" type="MeshInstance3D" parent="Spine/RightArm/Elbow"]
+position = Vector3(0, -0.221, 0)
+scale = Vector3(0.17, 0.036, 0.175)
+mesh = ExtResource("Visor")
+material_override = SubResource("m_roof")
+
+[node name="Knuckle0" type="MeshInstance3D" parent="Spine/RightArm/Elbow"]
+position = Vector3(-0.042, -0.28, -0.081)
+scale = Vector3(0.021, 0.045, 0.019)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="Knuckle1" type="MeshInstance3D" parent="Spine/RightArm/Elbow"]
+position = Vector3(-0.014, -0.28, -0.081)
+scale = Vector3(0.021, 0.045, 0.019)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="Knuckle2" type="MeshInstance3D" parent="Spine/RightArm/Elbow"]
+position = Vector3(0.014, -0.28, -0.081)
+scale = Vector3(0.021, 0.045, 0.019)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
+
+[node name="Knuckle3" type="MeshInstance3D" parent="Spine/RightArm/Elbow"]
+position = Vector3(0.042, -0.28, -0.081)
+scale = Vector3(0.021, 0.045, 0.019)
+mesh = ExtResource("Bevel")
+material_override = SubResource("m_alloy")
 
 [node name="Rifle" type="Node3D" parent="Spine"]
 position = Vector3(0.105,0.255,-0.392)

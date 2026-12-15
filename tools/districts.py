@@ -1,5 +1,6 @@
 """Architecture, street furniture and weather for the six inside faces."""
 from typing import NamedTuple
+import math
 
 class Lighting(NamedTuple):
     lamp: str
@@ -63,7 +64,7 @@ def themed_building(box, f, x, z, w, d, h):
             box(f,"wood",(x,h*i/int(h/.50),z),(w+.025,.044,d+.025))
         for side in [-1,1]:
             for col in [-1,0,1]:
-                box(f,"warm",(x+col*w*.29,1.6,z+side*(d/2+.04)),(.58,1.03,.09))
+                box(f,"amberglass",(x+col*w*.29,1.6,z+side*(d/2+.04)),(.58,1.03,.09))
         box(f,"slate",(x+w*.25,h+1.5,z+d*.22),(.58,2.0,.63))
     elif f==3:
         h=min(h,7.5)
@@ -142,3 +143,55 @@ def street_details(box, f, x, z, lots):
     else:
         box(f,"pearl",(px,.92,pz),(.22,1.84,.22))
         box(f,"blue",(px,1.88,pz),(.62,.39,.62),"Sphere")
+
+def facade_details(box, f, x, z, w, d, h):
+    """Doors, flashing, framed glazing and service fixtures at human scale."""
+    trim="wood" if f in [1,2] else "alloy"
+    cladding="wood" if f==1 else ("pine" if f==2 else "ceramic")
+    front=z-d*.5-.08
+    door_width=min(1.25,w*.38)
+    box(f,trim,(x,1.05,front),(door_width+.16,2.10,.10),"Bevel")
+    box(f,"visor",(x,1.01,front-.065),(door_width,1.93,.05))
+    box(f,"alloy",(x+door_width*.31,1.02,front-.11),(.027,.32,.035),"Cylinder")
+    box(f,trim,(x,.13,front-.12),(door_width+.24,.12,.30),"Bevel")
+    box(f,"roof",(x,2.20,front-.15),(door_width+.50,.10,.46),"Bevel")
+    for side in [-1,1]:
+        box(f,trim,(x+side*(w*.5-.10),h*.48,z-d*.5-.045),(.12,h*.96,.11),"Bevel")
+        # Drain pipes and cuffs follow the footprint, keeping pavement lanes clear.
+        pipe_x=x+side*(w*.5-.18)
+        box(f,"roof",(pipe_x,h*.46,z+d*.5+.06),(.075,h*.92,.075),"Cylinder")
+        for level in range(1,max(2,int(h/1.7))):
+            y=level*1.7
+            box(f,"alloy",(pipe_x,y,z+d*.5+.06),(.11,.06,.11),"Cylinder")
+    if f in [2,3,5]:
+        for level in range(max(1,int(h/2.2))):
+            y=1.45+level*2.05
+            if y+.6>h: continue
+            for side in [-1,1]:
+                px=x+side*w*.32
+                box(f,trim,(px,y,front),(.84,1.10,.14),"Bevel")
+                box(f,"amberglass" if f==2 else "office",(px,y,front-.08),(.68,.93,.025))
+                box(f,trim,(px,y,front-.11),(.035,.96,.035))
+                box(f,trim,(px,y-.06,front-.11),(.70,.038,.035))
+                box(f,cladding,(px,y-.59,front-.10),(.95,.10,.28),"Bevel")
+    if f in [0,3,4,5]:
+        box(f,"steel",(x+w*.25,.71,z+d*.5+.09),(.65,1.06,.18),"Bevel")
+        for i in range(5):
+            box(f,"alloy",(x+w*.25,.42+i*.13,z+d*.5+.19),(.49,.037,.025))
+        box(f,"roof",(x-w*.15,h+.20,z+d*.18),(.92,.38,.72),"Bevel")
+        for i in range(6):
+            box(f,"steel",(x-w*.15,h+.40,z+d*.18+(i-2.5)*.09),(.74,.028,.035))
+    if f>=2:
+        levels=3 if f==4 else max(1,int(h/2.05))
+        for level in range(levels):
+            y=(level+.5)*h/levels
+            shrink=1-level*.17 if f==4 else 1
+            for side in [-1,1]:
+                px=x+side*(w*shrink*.5+.075)
+                for bay in [-1,0,1]:
+                    pz=z+bay*d*shrink*.27
+                    box(f,trim,(px,y,pz),(.93,1.16,.12),"Bevel",math.pi/2)
+                    box(f,"amberglass" if f==2 else "office",(px+side*.075,y,pz),(.76,.98,.035),"Box",math.pi/2)
+                    box(f,trim,(px+side*.10,y,pz),(.036,1.0,.035),"Box",math.pi/2)
+                    box(f,trim,(px+side*.10,y-.15,pz),(.78,.035,.035),"Box",math.pi/2)
+                    box(f,cladding,(px,y-.64,pz),(1.03,.10,.32),"Bevel",math.pi/2)

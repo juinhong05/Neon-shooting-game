@@ -1,0 +1,76 @@
+{
+  "prepared": "2026-11-28",
+  "build": "sixfold-y8-r3",
+  "app_id": "6af74413c0ba661c2a1d9bff",
+  "game_id": "292983",
+  "ads": true,
+  "web_uncompressed_bytes": 42319597,
+  "video_seconds": 20.0,
+  "files": [
+    {
+      "path": "sixfold-y8-r3-web.zip",
+      "bytes": 11268705,
+      "sha256": "1c88486ecf72d6e35e53dac5e4b06ae6d5fbbc22fbec5359ffc06151aaa3982f"
+    },
+    {
+      "path": "sixfold-gameplay-1280x720.mp4",
+      "bytes": 16133699,
+      "sha256": "bf95e090f2233888ae9b7d11408a3e5f1e381eff45fc5f4905ecd0da2f44f220"
+    },
+    {
+      "path": "media/sixfold-standard-01-760x570.png",
+      "bytes": 319649,
+      "sha256": "f32ebc24ccc444793d90c6ff07321cfb5de433ee0911f5b806a182ac113d54c5"
+    },
+    {
+      "path": "media/sixfold-standard-02-760x570.png",
+      "bytes": 381183,
+      "sha256": "85c3ed3ce9204e0e43b7812cd5b4b5d81cd8242deb87f71e700f6ae3a635f358"
+    },
+    {
+      "path": "media/sixfold-widescreen-01-1280x720.png",
+      "bytes": 712366,
+      "sha256": "ebbf538a0812b213f0add259e903b1d5070dcd8005055c7ccde5e03c220f4579"
+    },
+    {
+      "path": "media/sixfold-widescreen-02-1280x720.png",
+      "bytes": 732008,
+      "sha256": "28dbdbe4e2aff77b38d32e162201a3e91618dfbe8ed0343234126745f13f87da"
+    },
+    {
+      "path": "media/sixfold-landscape-1920x1080.jpg",
+      "bytes": 263467,
+      "sha256": "ae09ac90d8c3d523d533606e700aab34a9675f777988e89adb0be71bb4e6dd49"
+    },
+    {
+      "path": "media/sixfold-portrait-1080x1920.jpg",
+      "bytes": 203710,
+      "sha256": "c24263254cf06d78e14442cd4e3fee6243d5891ee41c82e145d8fdd9104a3e4b"
+    },
+    {
+      "path": "media/sixfold-game-card-760x570.jpg",
+      "bytes": 89322,
+      "sha256": "d2bfe058ae17044b7a003369a2cf8132114a980348abb5903c3aa435be9f69b0"
+    },
+    {
+      "path": "START-HERE.md",
+      "bytes": 3602,
+      "sha256": "78db7fa0fca89a5b8c48253a9ff0b52ed7d63f94fa6e51570ae7c5f680859607"
+    },
+    {
+      "path": "LISTING.md",
+      "bytes": 3919,
+      "sha256": "d86a8ecb8f9d694c9b49d83cec5a1e31bb16ce03148c1fd6746ceaeebcd4c2a8"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 5853,
+      "sha256": "5fd45cb3917fb573b942cebc405600d620070236701debd25577fa4cd20c110b"
+    },
+    {
+      "path": "REVIEW-RESPONSE-DRAFT.md",
+      "bytes": 477,
+      "sha256": "2614abefb9f19ee7f4961f1bf8e7c9b75045a90b8531353c4f09b70281287640"
+    }
+  ]
+}
